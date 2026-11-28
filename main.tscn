@@ -1,10 +1,25 @@
 [gd_scene format=3 uid="uid://duxwnt1acfp3r"]
 
+[ext_resource type="Script" uid="uid://dx2lq7smcigdl" path="res://car.gd" id="1_ig7tw"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_p6g41"]
 size = Vector3(100, 1, 100)
 
 [sub_resource type="BoxMesh" id="BoxMesh_7mh30"]
 size = Vector3(100, 1, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7mh30"]
+size = Vector3(2, 0.6, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p6g41"]
+albedo_color = Color(0.5294118, 0.80784315, 0.92156863, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p6g41"]
+material = SubResource("StandardMaterial3D_p6g41")
+size = Vector3(2, 0.6, 4)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p6g41"]
+height = 0.3
 
 [node name="Node3D" type="Node3D" unique_id=2063316769]
 
@@ -16,3 +31,56 @@ shape = SubResource("BoxShape3D_p6g41")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1333334427]
 mesh = SubResource("BoxMesh_7mh30")
+
+[node name="VehicleBody3D" type="VehicleBody3D" parent="." unique_id=1795454241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_ig7tw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VehicleBody3D" unique_id=735756617]
+shape = SubResource("BoxShape3D_7mh30")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleBody3D" unique_id=1792989411]
+mesh = SubResource("BoxMesh_p6g41")
+
+[node name="VehicleWheel3D" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=967287548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1.5)
+use_as_traction = true
+use_as_steering = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleBody3D/VehicleWheel3D" unique_id=1313825170]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_p6g41")
+
+[node name="VehicleWheel3D4" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=549543150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1.5)
+use_as_traction = true
+use_as_steering = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleBody3D/VehicleWheel3D4" unique_id=837342775]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_p6g41")
+
+[node name="VehicleWheel3D3" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=1800958377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1.5)
+use_as_traction = true
+use_as_steering = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleBody3D/VehicleWheel3D3" unique_id=351043054]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_p6g41")
+
+[node name="VehicleWheel3D2" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=1054124778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1.5)
+use_as_traction = true
+use_as_steering = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleBody3D/VehicleWheel3D2" unique_id=966463098]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_p6g41")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1816542626]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 4, 10)
+current = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=539829520]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
